@@ -61,6 +61,10 @@ def main():
     uniqueEmails = set(emails)
     numUnique = len(uniqueEmails)
     print(f"The total # of unique email addresses is {numUnique}")
+    # created the file with unique emails in it
+    # with open("CockrecaWood5ja_all_emailaddresses.txt", "w") as file:
+    #     for email in uniqueEmails:
+    #         file.write(email + "\n")
 
 if __name__ == "__main__":
     main()
