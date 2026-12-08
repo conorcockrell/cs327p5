@@ -17,7 +17,7 @@ class CockrecaWood5jaRegEx():
         myregex = f"{local}@{domain}"
         pattern = re.compile(myregex, re.IGNORECASE)
 
-        with open ("clinton-33727-emails-by-wiki-03.txt", "r") as file:
+        with open ("clinton-33727-emails-by-wiki-03.txt", "r", encoding="utf-8") as file:
             for line in file:
                 for message in pattern.finditer(line):
                     email = message.group(0).lower()
@@ -65,6 +65,20 @@ def main():
     # with open("CockrecaWood5ja_all_emailaddresses.txt", "w") as file:
     #     for email in uniqueEmails:
     #         file.write(email + "\n")
-
+    # Map of emails to counts
+    email_map = {}
+    for email in emails:
+        email_map[email] = email_map.get(email, 0) + 1
+    # Sorted map of emails to counts
+    sorted_map = dict(sorted(email_map.items(), key=lambda item: item[1], reverse=True))
+    i = 0
+    print("List of most frequent emails:")
+    with open("CockrecaWood5ja_sorted_emailaddresses.txt", "w") as file:
+        for email, count in sorted_map.items():
+            file.write(email + ": " + str(count) + "\n")
+            # Prints the 10 most common emails
+            if i < 10:
+                print(email + ": " + str(count))
+                i += 1
 if __name__ == "__main__":
     main()
